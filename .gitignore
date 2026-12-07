@@ -1,0 +1,24 @@
+# dependencies and build output (rebuilt by npm run setup / npm run build)
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# editors and OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# logs and local env
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
