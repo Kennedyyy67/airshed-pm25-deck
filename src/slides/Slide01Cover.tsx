@@ -1,5 +1,6 @@
 import { getMeta, type SlideProps } from "../tokens";
 import { HeroIn, MaskLine, Reveal } from "../components/MotionPrimitives";
+import SdgBadges from "../components/SdgBadges";
 import AirshedMap, { NEW_SITE } from "../components/AirshedMap";
 
 const MEMBERS = ["Ryuske Sendo R. Fabros", "Earl Shanlie D. Nengasca", "John Mark S. Panganiban", "Michael John D. Ramos", "Nathan Jez E. Sarrosa"];
@@ -25,8 +26,13 @@ export default function Slide01Cover({ isStatic }: SlideProps) {
             We test whether Iloilo’s air sensors can be calibrated at all, then name the one new station that makes an unanswerable source question answerable.
           </p>
         </Reveal>
+        <Reveal show isStatic={isStatic} delay={0.48}>
+          <div style={{ marginTop: 36 }}>
+            <SdgBadges goals={[11, 3, 13]} />
+          </div>
+        </Reveal>
         <Reveal show isStatic={isStatic} delay={0.54}>
-          <div className="rule-top" style={{ marginTop: 52, width: 640 }}>
+          <div className="rule-top" style={{ marginTop: 28, width: 640 }}>
             <div style={{ fontSize: 17, fontWeight: 600, color: "var(--ink)" }}>BSCS 3B, Group 5</div>
             <div style={{ marginTop: 10, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 24px", fontSize: 17, color: "var(--ink-secondary)" }}>
               {MEMBERS.map((m) => <span key={m}>{m}</span>)}
