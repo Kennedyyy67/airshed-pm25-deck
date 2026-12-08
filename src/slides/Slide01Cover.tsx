@@ -37,7 +37,7 @@ export default function Slide01Cover({ isStatic }: SlideProps) {
       <HeroIn isStatic={isStatic} delay={0.2} style={{ flex: 1, minWidth: 0 }}>
         <div className="hero" style={{ padding: 18 }}>
           <div style={{ height: 600 }}>
-            <AirshedMap isStatic={isStatic} width={830} height={600} candidate={NEW_SITE} />
+            <AirshedMap isStatic={isStatic} width={830} height={600} candidate={NEW_SITE} minimalLabels />
           </div>
           <div style={{ fontSize: 17, color: "var(--ink-secondary)", margin: "14px 6px 4px", lineHeight: 1.45 }}>
             Three source groups and two PM2.5 reference stations, on the real city and municipal boundaries. Where should one more station go?

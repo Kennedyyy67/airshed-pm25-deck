@@ -10,10 +10,10 @@ const STREAMS = [
 ];
 
 const TIERS = [
-  { n: "01", t: "Harmonize and audit coverage", d: "Five schemas joined into one table, provenance on every field. Count collocated hours per site and month." },
-  { n: "02", t: "Calibration identifiability gate", d: "Returns a coverage requirement, or reports the refusal. A refusal is a designed outcome, not a failure." },
-  { n: "03", t: "Attribution and separability", d: "A wind-conditioned, lagged, non-negative inverse. Source pairs the geometry can’t split are merged." },
-  { n: "04", t: "Station placement", d: "A hitting set over the unanswerable questions: the site that answers the most per station added." },
+  { n: "01", t: "Harmonize and audit coverage", d: "Join five schemas with field provenance and count collocated hours per site and month." },
+  { n: "02", t: "Calibration identifiability gate", d: "Report a coverage requirement or refuse calibration as a designed outcome." },
+  { n: "03", t: "Attribution and separability", d: "Run a wind-conditioned non-negative inverse and merge unresolvable source pairs." },
+  { n: "04", t: "Station placement", d: "Solve a hitting set to pick the station answering the most open questions." },
 ];
 
 export default function Slide05Architecture({ step, isStatic }: SlideProps) {

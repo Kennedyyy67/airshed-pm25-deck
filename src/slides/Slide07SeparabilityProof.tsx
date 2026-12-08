@@ -47,17 +47,19 @@ export default function Slide07SeparabilityProof({ step, isStatic }: SlideProps)
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Wind-sector geometry: from Leganes the coal plant and port fall in one sector; from a new station east of the plant they fall in two">
           <GeoBase px={px} py={py} width={W} height={H} barangays />
 
-          {/* Step 2: Leganes rose and the shared sector */}
-          <FadeG show={s2} isStatic={isStatic}>
-            {rose(LEG, 330)}
-            <path d={sectorPath(LEG, legSector, 560)} fill="var(--alert)" fillOpacity="0.16" stroke="var(--alert)" strokeOpacity="0.6" />
-            <text x={px(LEG.x) + 70} y={py(LEG.y) + 150} fontSize="17" fill="var(--alert)" fontWeight="600" style={T}>one sector:</text>
-            <text x={px(LEG.x) + 70} y={py(LEG.y) + 172} fontSize="17" fill="var(--alert)" fontWeight="600" style={T}>merged</text>
-          </FadeG>
+          {/* Step 2: Leganes rose and the shared sector (dims when Step 3 focuses on San Isidro) */}
+          <g style={{ opacity: s3 ? (isStatic ? 0.25 : 0.22) : 1, transition: isStatic ? undefined : "opacity 0.45s ease" }}>
+            <FadeG show={s2} isStatic={isStatic}>
+              {rose(LEG, 330)}
+              <path d={sectorPath(LEG, legSector, 560)} fill="var(--alert)" fillOpacity="0.16" stroke="var(--alert)" strokeOpacity="0.6" />
+              <text x={px(LEG.x) + 70} y={py(LEG.y) + 150} fontSize="17" fill="var(--alert)" fontWeight="600" style={T}>one sector:</text>
+              <text x={px(LEG.x) + 70} y={py(LEG.y) + 172} fontSize="17" fill="var(--alert)" fontWeight="600" style={T}>merged</text>
+            </FadeG>
 
-          {/* Step 1: rays from Leganes */}
-          <DrawPath d={ray(LEG, COAL)} show={s1} isStatic={isStatic} stroke="var(--accent)" strokeWidth={2.4} />
-          <DrawPath d={ray(LEG, PORT)} show={s1} isStatic={isStatic} stroke="var(--accent)" strokeWidth={2.4} dash="7 6" delay={0.15} />
+            {/* Step 1: rays from Leganes */}
+            <DrawPath d={ray(LEG, COAL)} show={s1} isStatic={isStatic} stroke="var(--accent)" strokeWidth={2.4} />
+            <DrawPath d={ray(LEG, PORT)} show={s1} isStatic={isStatic} stroke="var(--accent)" strokeWidth={2.4} dash="7 6" delay={0.15} />
+          </g>
 
           {/* Step 3: new station, two sectors */}
           <FadeG show={s3} isStatic={isStatic}>

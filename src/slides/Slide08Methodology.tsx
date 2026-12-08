@@ -14,12 +14,12 @@ function GridAVisual({ on, isStatic }: VP) {
   const x = (v: number) => 14 + v * 2.5;
   return (
     <svg viewBox="0 0 280 150" width="100%" role="img" aria-label="Eight reference coverage levels from 5 to 100 percent; 18 and 28 percent are the real Iloilo stations">
-      <DrawPath d="M14,64 L264,64" show={on} isStatic={isStatic} stroke="var(--ink)" strokeWidth={1.4} delay={0.05} />
+      <DrawPath d="M14,64 L264,64" show={on} isStatic={isStatic} stroke="var(--ink-secondary)" strokeWidth={1.4} delay={0.05} />
       {levels.map((v, i) => {
         const real = v === 18 || v === 28;
         return (
           <PopG key={v} show={on} isStatic={isStatic} delay={0.25 + i * 0.06}>
-            <circle cx={x(v)} cy="64" r={real ? 8 : 5.5} fill={real ? "var(--accent)" : "var(--surface)"} stroke={real ? "var(--accent)" : "var(--ink)"} strokeWidth="1.8" />
+            <circle cx={x(v)} cy="64" r={real ? 8 : 5.5} fill={real ? "var(--accent)" : "var(--surface)"} stroke={real ? "var(--accent)" : "var(--ink-secondary)"} strokeWidth="1.8" />
             <text x={x(v)} y={i % 2 ? 42 : 94} textAnchor="middle" fontSize="12" fill={real ? "var(--accent-ink)" : "var(--ink-muted)"} style={M}>{v}%</text>
           </PopG>
         );
@@ -51,15 +51,22 @@ function GridCVisual({ on, isStatic }: VP) {
   const sizes = [10, 20, 40, 80];
   return (
     <svg viewBox="0 0 280 150" width="100%" role="img" aria-label="Greedy placement compared with the exact optimum at four candidate set sizes; values filled after Grid C">
-      <DrawPath d="M20,110 L270,110" show={on} isStatic={isStatic} stroke="var(--ink)" strokeWidth={1.2} delay={0.05} />
-      <line x1="20" y1="30" x2="270" y2="30" stroke="var(--accent-2)" strokeWidth="1.5" strokeDasharray="5 4" />
+      <line x1="20" y1="30" x2="270" y2="30" stroke="var(--accent-2)" strokeWidth="1.4" strokeDasharray="5 4" />
       <text x="270" y="22" textAnchor="end" fontSize="13" fill="var(--accent-2)" style={T}>exact optimum</text>
-      {sizes.map((s, i) => (
-        <g key={s}>
-          <rect x={40 + i * 60} y="30" width="28" height="80" rx="3" fill="none" stroke="var(--hairline)" strokeWidth="1.5" strokeDasharray="4 3" />
-          <text x={54 + i * 60} y="128" textAnchor="middle" fontSize="13" fill="var(--ink-muted)" style={M}>{s}</text>
-        </g>
-      ))}
+      {sizes.map((s, i) => {
+        const bx = 40 + i * 60;
+        return (
+          <g key={s}>
+            <rect x={bx} y="30" width="28" height="80" rx="4" fill="var(--surface)" stroke="var(--hairline)" strokeWidth="1.1" />
+            {[50, 70, 90].map((ty) => (
+              <line key={ty} x1={bx + 5} x2={bx + 23} y1={ty} y2={ty} stroke="var(--hairline-soft)" strokeWidth="1" />
+            ))}
+            <line x1={bx + 2} x2={bx + 26} y1="108" y2="108" stroke="var(--ink-muted)" strokeOpacity="0.45" strokeWidth="1.5" />
+            <text x={bx + 14} y="128" textAnchor="middle" fontSize="13" fill="var(--ink-muted)" style={M}>{s}</text>
+          </g>
+        );
+      })}
+      <DrawPath d="M20,110 L270,110" show={on} isStatic={isStatic} stroke="var(--ink-secondary)" strokeWidth={1.2} delay={0.05} />
       <text x="20" y="148" fontSize="13" fill="var(--ink-muted)" style={T}>Candidate sites; filled after Grid C</text>
     </svg>
   );

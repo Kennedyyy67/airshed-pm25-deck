@@ -6,10 +6,10 @@ import { Reveal } from "../components/MotionPrimitives";
 type Row = { work: string; ref: string; marks: [boolean, boolean, boolean, boolean]; limit: string };
 
 const PRIOR: Row[] = [
-  { work: "deSouza et al., network calibration", ref: "[14]", marks: [false, false, false, false], limit: "Assumes plenty of collocation with a reference" },
-  { work: "Balzano and Nowak, blind calibration", ref: "[16]", marks: [true, false, false, false], limit: "No reference needed, but gain only up to a scalar and offset is lost" },
-  { work: "Bhardwaj and Subramanian, identifiability-aware apportionment", ref: "[13]", marks: [false, false, true, false], limit: "Assumes calibrated sensors; does not place stations" },
-  { work: "Thompson and Pisso, network design", ref: "[21]", marks: [false, false, false, false], limit: "Places stations for estimation precision, not a named source pair" },
+  { work: "deSouza et al., network calibration", ref: "[14]", marks: [false, false, false, false], limit: "Requires dense reference collocation" },
+  { work: "Balzano and Nowak, blind calibration", ref: "[16]", marks: [true, false, false, false], limit: "Loses offset; gain only up to a scalar" },
+  { work: "Bhardwaj and Subramanian, identifiability-aware apportionment", ref: "[13]", marks: [false, false, true, false], limit: "Assumes calibrated sensors; skips placement" },
+  { work: "Thompson and Pisso, network design", ref: "[21]", marks: [false, false, false, false], limit: "Optimizes precision, not named source pairs" },
 ];
 
 const HEAD = ["Works with a thin reference", "Says when calibration is impossible", "Merges what it can’t separate", "Places a station to split a source pair"];
@@ -57,7 +57,7 @@ export default function Slide04LiteratureGap({ step, isStatic }: SlideProps) {
       <Reveal show={step >= 2} isStatic={isStatic} style={{ position: "absolute", left: 0, top: 600, width: 1500 }}>
         <div className="rule-left rule-accent">
           <p style={{ fontSize: 23, lineHeight: 1.5, margin: 0, color: "var(--ink)" }}>
-            We contribute two methods with stated baselines, a calibration-identifiability criterion and a pair-resolving placement, then apply them to produce the first source-resolved PM2.5 attribution for a Philippine city.
+            We pair a calibration-identifiability gate with pair-resolving placement to deliver the first source-resolved PM2.5 attribution for a Philippine city.
           </p>
         </div>
       </Reveal>
